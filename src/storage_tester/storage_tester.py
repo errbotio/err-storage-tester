@@ -1,7 +1,7 @@
 from errbot import BotPlugin, botcmd
 
 
-class MyClass(object):
+class MyClass:
     pass
 
 
@@ -10,7 +10,8 @@ class StorageTester(BotPlugin):
 
     @botcmd
     def teststorage(self, msg, args):
-        for key in self:
+        """Run a suite of checks against the active storage backend."""
+        for key in list(self.keys()):
             self.log.debug("Cleaning up %s", key)
             del self[key]
 
@@ -37,18 +38,18 @@ class StorageTester(BotPlugin):
         self["clazz"] = MyClass()
 
         self.log.debug("test class deserialization")
-        if type(self["clazz"]) != MyClass:
+        if type(self["clazz"]) is not MyClass:
             return "ERROR: Should be type MyClass"
 
         try:
             self.log.debug("test missing key")
             self.log.debug(self["unknown"])
-            return "ERROR: should have send a KeyError"
+            return "ERROR: should have raised a KeyError"
         except KeyError:
             pass
 
         self.log.debug("test keys %s", list(self.keys()))
-        if list(self.keys())[0] != "clazz" and len(self.keys()) != 1:
+        if list(self.keys()) != ["clazz"]:
             return "ERROR: key sets inconsistent"
 
         self.log.debug("everything is OK")
