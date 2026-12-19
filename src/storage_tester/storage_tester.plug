@@ -7,3 +7,6 @@ Description = Tests automatically if a storage backend is OK.
 
 [Python]
 Version = 3
+
+[Errbot]
+min = 6.1.0
